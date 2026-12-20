@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ro" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Jurnal Gerar &amp; 50K</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            slate: { 950: '#020617' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    /* Hide scrollbar for clean mobile look */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+
+    /* Safe area bottom padding for Android gesture bar */
+    .pb-safe-nav { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    .bottom-nav-pad { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+    /* Smooth tab transitions */
+    .tab-panel { display: none; animation: fadeIn 0.22s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-emerald-500/30">
+
+  <!-- App Shell (centered mobile width on desktop, full width on Samsung S20 FE) -->
+  <div class="max-w-md mx-auto min-h-screen flex flex-col relative bg-slate-950">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <!-- Runner SVG Icon -->
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 4v4l3 2 2-2"/><path d="M6 16l3-3 3 2 4-4"/><circle cx="15" cy="4" r="1"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-white leading-tight">Jurnal Gerar &amp; 50K</h1>
+          <p class="text-[11px] text-slate-400 font-medium" id="header-subtitle">19 Dec 2026 • Obiectiv 50 km</p>
+        </div>
+      </div>
+
+      <!-- PWA Install Info Button -->
+      <button onclick="openInstallModal()" aria-label="Instalare pe telefon" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sky-400 hover:bg-slate-800 active:scale-95 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-4 pt-4 pb-safe-nav space-y-4">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: ACASĂ (DASHBOARD)                                  -->
+      <!-- ========================================================= -->
+      <section id="tab-acasa" class="tab-panel active space-y-4">
+
+        <!-- Gerar Countdown Banner -->
+        <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/40 border border-amber-500/30 p-4 shadow-lg">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                Crosul Gerar • 30 Ian 2027
+              </span>
+              <div class="mt-2.5 flex items-baseline gap-2">
+                <span id="dash-gerar-days" class="text-4xl font-extrabold text-white tracking-tight">42</span>
+                <span class="text-sm font-medium text-slate-300">zile rămase</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">11 km • Limită 1h 20m • Țintă: <span class="text-amber-300 font-semibold">7:16 /km</span></p>
+            </div>
+            <div class="text-right bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2 shrink-0">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Ultimul Z3</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">7:22 /km</p>
+              <p class="text-[10px] text-slate-500">la +6s de țintă</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Summary KPI Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Greutate Netă -->
+          <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-400">Greutate netă</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="dash-net-weight" class="text-2xl font-extrabold text-white">109.1</span>
+              <span class="text-xs text-slate-400 font-medium">kg</span>
+            </div>
+            <p id="dash-weight-sub" class="text-[11px] text-emerald-400 mt-1 font-medium">109.9 kg afișat (-0.8L)</p>
+          </div>
+
+          <!-- Grăsime Corporală -->
+          <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-400">Grăsime (FAT)</span>
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="dash-fat" class="text-2xl font-extrabold text-white">39.7</span>
+              <span class="text-xs text-slate-400 font-medium">%</span>
+            </div>
+            <p class="text-[11px] text-emerald-400 mt-1 font-medium">Prag 40% spart! 🎉</p>
+          </div>
+
+          <!-- Somn -->
+          <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-400">Scor Somn</span>
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="dash-sleep" class="text-2xl font-extrabold text-white">88</span>
+              <span class="text-xs text-slate-400 font-medium">/100</span>
+            </div>
+            <p class="text-[11px] text-sky-400 mt-1 font-medium">8h 33m • REM suficient</p>
+          </div>
+
+          <!-- Vârsta de Fitness -->
+          <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-400">Vârstă fitness</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="dash-fitness-age" class="text-2xl font-extrabold text-white">47.5</span>
+              <span class="text-xs text-slate-400 font-medium">ani</span>
+            </div>
+            <p class="text-[11px] text-emerald-400 mt-1 font-medium">-1.5 ani sub real (49)</p>
+          </div>
+        </div>
+
+        <!-- Combined Chart: Weight & Running Volume -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Evoluție: Greutate &amp; Kilometri</h2>
+              <p class="text-[11px] text-slate-400">Corelație slăbire netă vs. distanță alergată</p>
+            </div>
+            <span class="text-[11px] font-semibold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-lg" id="dash-total-km">17.3 km</span>
+          </div>
+          <div class="h-48 w-full relative">
+            <canvas id="dashboardChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Quick Garmin Health Snapshot -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-white">Status Garmin • 19 Dec</h2>
+            <span class="text-[11px] text-slate-400">Forerunner 965</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/60">
+              <p class="text-[10px] text-slate-400">Body Bat.</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">+55</p>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/60">
+              <p class="text-[10px] text-slate-400">Puls od.</p>
+              <p class="text-sm font-bold text-sky-400 mt-0.5">49</p>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/60">
+              <p class="text-[10px] text-slate-400">HRV</p>
+              <p class="text-sm font-bold text-amber-400 mt-0.5">30 ms</p>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/60">
+              <p class="text-[10px] text-slate-400">VO2 max</p>
+              <p class="text-sm font-bold text-white mt-0.5">39</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Reminder Banner -->
+        <div onclick="openInstallModal()" class="cursor-pointer rounded-2xl bg-sky-950/30 border border-sky-500/20 p-3.5 flex items-center gap-3 active:scale-[0.99] transition">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-sky-300">Pune aplicația pe ecranul Samsung S20 FE</p>
+            <p class="text-[11px] text-slate-400 truncate">Chrome → ⋮ (3 puncte) → Adaugă pe ecranul principal</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: SLĂBIRE (SĂNĂTATE & CÂNTAR)                        -->
+      <!-- ========================================================= -->
+      <section id="tab-slabire" class="tab-panel space-y-4">
+
+        <!-- Add Weigh-in Form -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">Adaugă cântărire zilnică</h2>
+              <p class="text-[11px] text-slate-400">Healthy Line • calcul automat greutate netă</p>
+            </div>
+            <span class="text-xs font-semibold text-emerald-400" id="calc-net-preview">Net: —</span>
+          </div>
+
+          <form id="weight-form" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Data</label>
+                <input type="date" id="w-date" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Greutate afișată (kg)</label>
+                <input type="number" step="0.1" id="w-raw" placeholder="ex: 109.5" required oninput="updateNetPreview()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Lichide băute înainte (ml)</label>
+                <input type="number" step="50" id="w-liquids" value="0" oninput="updateNetPreview()" placeholder="ex: 800" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Grăsime FAT (%)</label>
+                <input type="number" step="0.1" id="w-fat" placeholder="ex: 39.5" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">TBW (%)</label>
+                <input type="number" step="0.1" id="w-tbw" placeholder="41.2" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">MUS (%)</label>
+                <input type="number" step="0.1" id="w-mus" placeholder="21.0" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">BON (kg)</label>
+                <input type="number" step="0.1" id="w-bon" placeholder="4.0" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2.5 text-sm text-white focus:outline-none focus:border-slate-500" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-sm transition shadow-lg shadow-emerald-500/20">
+              Salvează cântărirea
+            </button>
+          </form>
+        </div>
+
+        <!-- Progress Bars toward Healthy / Runner Targets -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4 space-y-3.5">
+          <div>
+            <h2 class="text-sm font-bold text-white">Progres către ținte (1,78 m • 50 ani)</h2>
+            <p class="text-[11px] text-slate-400">De la pornire (110.2 kg / 40.0% FAT) spre zona sănătoasă</p>
+          </div>
+          <div id="progress-bars-container" class="space-y-3.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4">
+          <h2 class="text-sm font-bold text-white mb-3">Istoric cântăriri</h2>
+          <div class="overflow-x-auto -mx-2 px-2">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-800">
+                  <th class="pb-2 font-semibold">Data</th>
+                  <th class="pb-2 font-semibold">Net / Afișat</th>
+                  <th class="pb-2 font-semibold">FAT</th>
+                  <th class="pb-2 font-semibold">TBW</th>
+                  <th class="pb-2 font-semibold">MUS</th>
+                </tr>
+              </thead>
+              <tbody id="weight-history-tbody" class="divide-y divide-slate-800/60">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: ALERGĂRI (GARMIN)                                  -->
+      <!-- ========================================================= -->
+      <section id="tab-alergari" class="tab-panel space-y-4">
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-white">Jurnal Alergări</h2>
+            <p class="text-[11px] text-slate-400" id="runs-summary-text">2 alergări • 17.30 km total</p>
+          </div>
+          <button onclick="toggleRunForm()" id="btn-toggle-run" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 active:scale-95 transition shadow-lg shadow-emerald-500/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14"/></svg>
+            Adaugă
+          </button>
+        </div>
+
+        <!-- Inline Add Run Form (hidden by default) -->
+        <div id="run-form-card" class="hidden rounded-2xl bg-slate-900 border border-emerald-500/30 p-4">
+          <h3 class="text-sm font-bold text-white mb-3">Înregistrează alergare nouă</h3>
+          <form id="run-form" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Data</label>
+                <input type="date" id="r-date" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Distanță (km)</label>
+                <input type="number" step="0.01" id="r-dist" placeholder="ex: 8.5" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Timp total</label>
+                <input type="text" id="r-time" placeholder="ex: 1h 08m 20s" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Pace mediu (/km)</label>
+                <input type="text" id="r-pace" placeholder="ex: 7:55" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Puls med.</label>
+                <input type="number" id="r-hr" placeholder="125" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Stamina %</label>
+                <input type="number" id="r-stamina" placeholder="75" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Aerobic</label>
+                <input type="number" step="0.1" id="r-aero" placeholder="3.0" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] text-sky-400 mb-1">Zona 2 (%)</label>
+                <input type="number" id="r-z2" value="70" min="0" max="100" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-emerald-400 mb-1">Zona 3 (%)</label>
+                <input type="number" id="r-z3" value="25" min="0" max="100" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-amber-400 mb-1">Zona 4 (%)</label>
+                <input type="number" id="r-z4" value="5" min="0" max="100" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Note (opțional)</label>
+              <input type="text" id="r-notes" placeholder="ex: frig, zero tuse, picioare bune" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleRunForm()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-semibold text-sm">Anulează</button>
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Salvează</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Run Cards Container -->
+        <div id="runs-list-container" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: OBIECTIVE & PACE CALCULATOR                        -->
+      <!-- ========================================================= -->
+      <section id="tab-obiective" class="tab-panel space-y-4">
+
+        <!-- Goal 1: Crosul Gerar -->
+        <div class="rounded-2xl bg-slate-900 border border-amber-500/30 p-4 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Prag intermediar • 30 Ian 2027</span>
+              <h2 class="text-lg font-extrabold text-white mt-0.5">Crosul Gerar (11 km)</h2>
+            </div>
+            <div class="text-right">
+              <span id="obj-gerar-days" class="text-2xl font-extrabold text-amber-400">42</span>
+              <p class="text-[10px] text-slate-400">zile</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Limită timp</p>
+              <p class="text-sm font-bold text-white mt-0.5">1h 20m</p>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Pace țintă</p>
+              <p class="text-sm font-bold text-amber-400 mt-0.5">7:16 /km</p>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+              <p class="text-[10px] text-slate-400">Stamina finiș</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">5–15%</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Pe 19 dec ai făcut deja <span class="text-white font-semibold">7:22 /km</span> în ultimii 2 km (după 8 km în Z2). Cu adrenalină de cursă și câteva kg în minus, intri confortabil sub 1h 20m.
+          </p>
+        </div>
+
+        <!-- Goal 2: Ultramaraton 50 km -->
+        <div class="rounded-2xl bg-slate-900 border border-emerald-500/30 p-4 space-y-3">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Obiectiv principal • Oct 2027</span>
+              <h2 class="text-lg font-extrabold text-white mt-0.5">Ultramaraton 50 km</h2>
+            </div>
+            <span class="text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-xl">5:00:00</span>
+          </div>
+
+          <!-- Visual Split Strategy -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[11px] font-medium">
+              <span class="text-sky-400">Km 0 – 35 (Z2 @ 5:45/km)</span>
+              <span class="text-amber-400">Km 35 – 50 (6:20–6:35)</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-800">
+              <div class="bg-sky-500 h-full" style="width: 70%"></div>
+              <div class="bg-amber-500 h-full" style="width: 30%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>3h 21m • „avans” ~9 min</span>
+              <span>~1h 36m • finish relaxat</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1">
+            <p><strong class="text-white">Pace mediu necesar:</strong> 6:00 /km (±2–3 min)</p>
+            <p><strong class="text-white">Strategia ta:</strong> antrenezi <span class="text-sky-400 font-semibold">5:45 /km în Zona 2</span> ca să ai o rezervă de 15–20s/km și să poți aluneca ușor spre 6:00+ pe final fără să îți dai sufletul.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Pace Calculator -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Calculator de Ritm (Pace)</h2>
+            <p class="text-[11px] text-slate-400">Vezi instant timpul final pentru Gerar sau 50 km</p>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="setCalcDist(11)" id="dist-btn-11" class="flex-1 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-white transition">Gerar (11 km)</button>
+            <button onclick="setCalcDist(50)" id="dist-btn-50" class="flex-1 py-2 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition">Ultra (50 km)</button>
+          </div>
+
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 text-center">
+            <p class="text-[11px] text-slate-400 uppercase tracking-wider">Timp final estimat</p>
+            <p id="calc-total-time" class="text-3xl font-extrabold text-white mt-1 tracking-tight">5:00:00</p>
+            <p id="calc-pace-display" class="text-xs font-semibold text-emerald-400 mt-1">Pace: 6:00 /km</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <span>5:00 /km</span>
+              <span>6:00 /km</span>
+              <span>8:30 /km</span>
+            </div>
+            <input type="range" id="pace-slider" min="300" max="510" step="5" value="360" oninput="updatePaceCalc()" class="w-full accent-emerald-500 h-2 bg-slate-800 rounded-lg cursor-pointer" />
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800/90 bottom-nav-pad">
+      <div class="grid grid-cols-4 h-16">
+        <button onclick="switchTab('acasa')" data-tab="acasa" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-400 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="text-[11px] font-semibold">Acasă</span>
+        </button>
+
+        <button onclick="switchTab('slabire')" data-tab="slabire" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z"/><path d="M12 7v5l3 3"/></svg>
+          <span class="text-[11px] font-medium">Slăbire</span>
+        </button>
+
+        <button onclick="switchTab('alergari')" data-tab="alergari" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-4 4 4 8-8"/><path d="M14 9h6v6"/></svg>
+          <span class="text-[11px] font-medium">Alergări</span>
+        </button>
+
+        <button onclick="switchTab('obiective')" data-tab="obiective" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+          <span class="text-[11px] font-medium">Obiective</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- PWA Install Modal (Android / Samsung S20 FE) -->
+    <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-white">Instalare pe Samsung S20 FE</h3>
+          <button onclick="closeInstallModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white bg-slate-800">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ol class="text-sm text-slate-300 space-y-2.5 list-decimal list-inside leading-relaxed">
+          <li>Deschide această pagină în <strong class="text-white">Google Chrome</strong> pe telefon.</li>
+          <li>Apasă pe cele <strong class="text-sky-400">3 puncte (⋮)</strong> din colțul dreapta-sus.</li>
+          <li>Selectează <strong class="text-emerald-400">„Adaugă pe ecranul principal”</strong> (Add to Home screen).</li>
+          <li>Confirmă cu <strong class="text-white">Adaugă</strong> — va apărea ca o aplicație separată, fără bara de browser!</li>
+        </ol>
+        <p class="text-[11px] text-slate-400 bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+          Toate cântăririle și alergările noi se salvează local în memoria telefonului (<code class="text-sky-400">localStorage</code>).
+        </p>
+        <button onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Am înțeles</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-emerald-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-lg">
+      Salvat!
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. INITIAL REAL DATA & LOCAL STORAGE
+    // =========================================================
+    const STORAGE_KEY_WEIGHTS = 'gerar50k_weights_v1';
+    const STORAGE_KEY_RUNS = 'gerar50k_runs_v1';
+
+    const DEFAULT_WEIGHTS = [
+      { date: '2026-12-18', raw: 110.2, liquids: 0, net: 110.2, fat: 40.0, tbw: 40.8, mus: 20.8, bon: 3.9 },
+      { date: '2026-12-19', raw: 109.9, liquids: 800, net: 109.1, fat: 39.7, tbw: 41.0, mus: 20.9, bon: 4.0 }
+    ];
+
+    const DEFAULT_RUNS = [
+      {
+        date: '2026-12-18',
+        dist: 7.30,
+        time: '1h 00m 50s',
+        pace: '8:20',
+        hr: 124,
+        hrMax: 149,
+        z2: 60,
+        z3: 37,
+        z4: 3,
+        aero: 2.7,
+        stamina: 80,
+        notes: '+2 km mers revenire'
+      },
+      {
+        date: '2026-12-19',
+        dist: 10.00,
+        time: '1h 19m 38s',
+        pace: '8:07',
+        hr: 126,
+        hrMax: 148,
+        z2: 51,
+        z3: 38,
+        z4: 6,
+        aero: 3.1,
+        stamina: 73,
+        notes: '8 km Z2 + 2 km Z3 (7:22/km), zero tuse pe frig!'
+      }
+    ];
+
+    let weights = JSON.parse(localStorage.getItem(STORAGE_KEY_WEIGHTS)) || DEFAULT_WEIGHTS;
+    let runs = JSON.parse(localStorage.getItem(STORAGE_KEY_RUNS)) || DEFAULT_RUNS;
+    let dashboardChart = null;
+    let calcDistance = 50;
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY_WEIGHTS, JSON.stringify(weights));
+      localStorage.setItem(STORAGE_KEY_RUNS, JSON.stringify(runs));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function formatShortDate(iso) {
+      const months = ['Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun', 'Iul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const [y, m, d] = iso.split('-');
+      return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]}`;
+    }
+
+    // =========================================================
+    // 2. NAVIGATION & MODALS
+    // =========================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('text-emerald-400', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.querySelector('span').classList.toggle('font-semibold', isActive);
+        btn.querySelector('span').classList.toggle('font-medium', !isActive);
+      });
+
+      if (tabId === 'acasa') renderDashboardChart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openInstallModal() { document.getElementById('install-modal').classList.remove('hidden'); }
+    function closeInstallModal() { document.getElementById('install-modal').classList.add('hidden'); }
+
+    // =========================================================
+    // 3. COUNTDOWN (GERAR: 30 IAN 2027)
+    // =========================================================
+    function updateCountdowns() {
+      const today = new Date('2026-12-19T00:00:00');
+      const gerar = new Date('2027-01-30T00:00:00');
+      const diffDays = Math.max(0, Math.round((gerar - today) / (1000 * 60 * 60 * 24)));
+      document.getElementById('dash-gerar-days').textContent = diffDays;
+      document.getElementById('obj-gerar-days').textContent = diffDays;
+    }
+
+    // =========================================================
+    // 4. RENDER DASHBOARD & CHART
+    // =========================================================
+    function renderDashboard() {
+      const sortedW = [...weights].sort((a, b) => a.date.localeCompare(b.date));
+      const latestW = sortedW[sortedW.length - 1];
+      if (latestW) {
+        document.getElementById('dash-net-weight').textContent = latestW.net.toFixed(1);
+        document.getElementById('dash-weight-sub').textContent = latestW.liquids > 0
+          ? `${latestW.raw.toFixed(1)} kg afișat (-${(latestW.liquids / 1000).toFixed(1)}L)`
+          : `${latestW.raw.toFixed(1)} kg (pe nemâncate)`;
+        document.getElementById('dash-fat').textContent = latestW.fat.toFixed(1);
+      }
+      const totalKm = runs.reduce((acc, r) => acc + Number(r.dist), 0);
+      document.getElementById('dash-total-km').textContent = `${totalKm.toFixed(1)} km`;
+      renderDashboardChart();
+    }
+
+    function renderDashboardChart() {
+      const ctx = document.getElementById('dashboardChart').getContext('2d');
+      const allDates = Array.from(new Set([...weights.map(w => w.date), ...runs.map(r => r.date)])).sort();
+      const labels = allDates.map(formatShortDate);
+      const weightData = allDates.map(d => {
+        const found = weights.find(w => w.date === d);
+        return found ? found.net : null;
+      });
+      const kmData = allDates.map(d => {
+        return runs.filter(r => r.date === d).reduce((s, r) => s + Number(r.dist), 0);
+      });
+
+      if (dashboardChart) dashboardChart.destroy();
+      dashboardChart = new Chart(ctx, {
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Km alergați',
+              data: kmData,
+              backgroundColor: 'rgba(14, 165, 233, 0.35)',
+              borderColor: 'rgba(56, 189, 248, 0.9)',
+              borderWidth: 1.5,
+              borderRadius: 6,
+              yAxisID: 'yKm'
+            },
+            {
+              type: 'line',
+              label: 'Greutate netă (kg)',
+              data: weightData,
+              borderColor: '#10b981',
+              backgroundColor: '#10b981',
+              borderWidth: 2.5,
+              pointRadius: 4,
+              pointBackgroundColor: '#020617',
+              pointBorderWidth: 2,
+              tension: 0.3,
+              yAxisID: 'yW'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 10 }
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+            yW: {
+              type: 'linear',
+              position: 'left',
+              ticks: { color: '#34d399', font: { size: 10 } },
+              grid: { color: 'rgba(30,41,59,0.7)' },
+              suggestedMin: Math.min(...weights.map(w => w.net)) - 1,
+              suggestedMax: Math.max(...weights.map(w => w.net)) + 1
+            },
+            yKm: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              ticks: { color: '#38bdf8', font: { size: 10 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================
+    // 5. SLĂBIRE TAB (WEIGHTS & PROGRESS BARS)
+    // =========================================================
+    function updateNetPreview() {
+      const raw = parseFloat(document.getElementById('w-raw').value);
+      const liq = parseFloat(document.getElementById('w-liquids').value) || 0;
+      const el = document.getElementById('calc-net-preview');
+      if (!isNaN(raw)) {
+        el.textContent = `Net: ${(raw - liq / 1000).toFixed(1)} kg`;
+      } else {
+        el.textContent = 'Net: —';
+      }
+    }
+
+    function renderWeightsTab() {
+      const sortedDesc = [...weights].sort((a, b) => b.date.localeCompare(a.date));
+      const latest = sortedDesc[0];
+
+      // History Table
+      const tbody = document.getElementById('weight-history-tbody');
+      tbody.innerHTML = sortedDesc.map(w => `
+        <tr class="text-slate-200">
+          <td class="py-2.5 font-medium text-slate-300">${formatShortDate(w.date)}</td>
+          <td class="py-2.5"><strong class="text-emerald-400">${w.net.toFixed(1)}</strong> <span class="text-slate-500 text-[10px]">(${w.raw.toFixed(1)})</span></td>
+          <td class="py-2.5 text-amber-300 font-semibold">${w.fat.toFixed(1)}%</td>
+          <td class="py-2.5 text-sky-300">${w.tbw ? w.tbw.toFixed(1) + '%' : '—'}</td>
+          <td class="py-2.5 text-slate-200">${w.mus ? w.mus.toFixed(1) + '%' : '—'}</td>
+        </tr>
+      `).join('');
+
+      // Progress bars
+      const bars = [
+        {
+          label: 'Greutate netă',
+          current: latest.net,
+          start: 110.2,
+          target: 84,
+          unit: 'kg',
+          targetLabel: '78–84 kg (sănătos)',
+          color: 'bg-emerald-500',
+          pct: Math.min(100, Math.max(4, ((110.2 - latest.net) / (110.2 - 84)) * 100))
+        },
+        {
+          label: 'Grăsime corporală (FAT)',
+          current: latest.fat,
+          start: 40.0,
+          target: 22,
+          unit: '%',
+          targetLabel: '18–22% (sănătos)',
+          color: 'bg-amber-500',
+          pct: Math.min(100, Math.max(4, ((40.0 - latest.fat) / (40.0 - 22)) * 100))
+        },
+        {
+          label: 'Apă totală (TBW)',
+          current: latest.tbw || 41.0,
+          start: 40.8,
+          target: 50,
+          unit: '%',
+          targetLabel: '50–55%',
+          color: 'bg-sky-500',
+          pct: Math.min(100, Math.max(4, (((latest.tbw || 41.0) - 40.8) / (50 - 40.8)) * 100))
+        },
+        {
+          label: 'Masă musculară (MUS)',
+          current: latest.mus || 20.9,
+          start: 20.8,
+          target: 27,
+          unit: '%',
+          targetLabel: '27–30%',
+          color: 'bg-emerald-400',
+          pct: Math.min(100, Math.max(4, (((latest.mus || 20.9) - 20.8) / (27 - 20.8)) * 100))
+        }
+      ];
+
+      document.getElementById('progress-bars-container').innerHTML = bars.map(b => `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-semibold text-slate-200">${b.label}: <span class="text-white">${b.current.toFixed(1)}${b.unit}</span></span>
+            <span class="text-[11px] text-slate-400">Țintă: ${b.targetLabel}</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+            <div class="${b.color} h-full rounded-full transition-all duration-500" style="width:${b.pct.toFixed(1)}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('weight-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const date = document.getElementById('w-date').value;
+      const raw = parseFloat(document.getElementById('w-raw').value);
+      const liquids = parseFloat(document.getElementById('w-liquids').value) || 0;
+      const net = Number((raw - liquids / 1000).toFixed(1));
+      const fat = parseFloat(document.getElementById('w-fat').value);
+      const tbw = parseFloat(document.getElementById('w-tbw').value) || null;
+      const mus = parseFloat(document.getElementById('w-mus').value) || null;
+      const bon = parseFloat(document.getElementById('w-bon').value) || null;
+
+      const existingIdx = weights.findIndex(w => w.date === date);
+      const entry = { date, raw, liquids, net, fat, tbw, mus, bon };
+      if (existingIdx >= 0) weights[existingIdx] = entry;
+      else weights.push(entry);
+
+      saveData();
+      renderWeightsTab();
+      renderDashboard();
+      e.target.reset();
+      document.getElementById('w-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('w-liquids').value = '0';
+      updateNetPreview();
+      showToast('Cântărire salvată!');
+    });
+
+    // =========================================================
+    // 6. ALERGĂRI TAB
+    // =========================================================
+    function toggleRunForm() {
+      document.getElementById('run-form-card').classList.toggle('hidden');
+    }
+
+    function renderRunsTab() {
+      const sorted = [...runs].sort((a, b) => b.date.localeCompare(a.date));
+      const totalKm = sorted.reduce((s, r) => s + Number(r.dist), 0);
+      document.getElementById('runs-summary-text').textContent = `${sorted.length} alergări • ${totalKm.toFixed(2)} km total`;
+
+      document.getElementById('runs-list-container').innerHTML = sorted.map(r => {
+        const zSum = (r.z2 || 0) + (r.z3 || 0) + (r.z4 || 0) || 100;
+        const p2 = ((r.z2 || 0) / zSum) * 100;
+        const p3 = ((r.z3 || 0) / zSum) * 100;
+        const p4 = ((r.z4 || 0) / zSum) * 100;
+        return `
+          <div class="rounded-2xl bg-slate-900 border border-slate-800/90 p-4 space-y-3">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-semibold text-sky-400 uppercase tracking-wider">${formatShortDate(r.date)} 2026</p>
+                <div class="flex items-baseline gap-2 mt-0.5">
+                  <span class="text-2xl font-extrabold text-white">${Number(r.dist).toFixed(2)} km</span>
+                  <span class="text-xs text-slate-400 font-medium">${r.time}</span>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 px-2.5 py-1 rounded-xl">
+                ${r.pace} /km
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/70">
+                <p class="text-[10px] text-slate-400">Puls med.</p>
+                <p class="text-sm font-bold text-white">${r.hr || '—'} bpm</p>
+              </div>
+              <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/70">
+                <p class="text-[10px] text-slate-400">Stamina</p>
+                <p class="text-sm font-bold text-amber-400">${r.stamina ? r.stamina + '%' : '—'}</p>
+              </div>
+              <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/70">
+                <p class="text-[10px] text-slate-400">Aerobic</p>
+                <p class="text-sm font-bold text-emerald-400">${r.aero || '—'}</p>
+              </div>
+            </div>
+
+            <!-- Zones Bar -->
+            <div>
+              <div class="flex justify-between text-[10px] text-slate-400 mb-1">
+                <span class="text-sky-400 font-medium">Z2: ${r.z2 || 0}%</span>
+                <span class="text-emerald-400 font-medium">Z3: ${r.z3 || 0}%</span>
+                <span class="text-amber-400 font-medium">Z4: ${r.z4 || 0}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-800">
+                <div class="bg-sky-500 h-full" style="width:${p2}%"></div>
+                <div class="bg-emerald-500 h-full" style="width:${p3}%"></div>
+                <div class="bg-amber-500 h-full" style="width:${p4}%"></div>
+              </div>
+            </div>
+
+            ${r.notes ? `<p class="text-xs text-slate-300 bg-slate-950/60 border border-slate-800/60 rounded-xl px-3 py-2">📝 ${r.notes}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('run-form').addEventListener('submit', e => {
+      e.preventDefault();
+      runs.push({
+        date: document.getElementById('r-date').value,
+        dist: parseFloat(document.getElementById('r-dist').value),
+        time: document.getElementById('r-time').value,
+        pace: document.getElementById('r-pace').value,
+        hr: parseInt(document.getElementById('r-hr').value, 10) || null,
+        stamina: parseInt(document.getElementById('r-stamina').value, 10) || null,
+        aero: parseFloat(document.getElementById('r-aero').value) || null,
+        z2: parseInt(document.getElementById('r-z2').value, 10) || 0,
+        z3: parseInt(document.getElementById('r-z3').value, 10) || 0,
+        z4: parseInt(document.getElementById('r-z4').value, 10) || 0,
+        notes: document.getElementById('r-notes').value.trim()
+      });
+      saveData();
+      renderRunsTab();
+      renderDashboard();
+      toggleRunForm();
+      e.target.reset();
+      showToast('Alergare adăugată!');
+    });
+
+    // =========================================================
+    // 7. PACE CALCULATOR
+    // =========================================================
+    function setCalcDist(d) {
+      calcDistance = d;
+      const b11 = document.getElementById('dist-btn-11');
+      const b50 = document.getElementById('dist-btn-50');
+      if (d === 11) {
+        b11.className = 'flex-1 py-2 rounded-xl text-xs font-bold border border-amber-500/50 bg-amber-500/15 text-amber-300 transition';
+        b50.className = 'flex-1 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-white transition';
+        document.getElementById('pace-slider').value = 435; // 7:15
+      } else {
+        b50.className = 'flex-1 py-2 rounded-xl text-xs font-bold border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 transition';
+        b11.className = 'flex-1 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-white transition';
+        document.getElementById('pace-slider').value = 360; // 6:00
+      }
+      updatePaceCalc();
+    }
+
+    function updatePaceCalc() {
+      const paceSec = parseInt(document.getElementById('pace-slider').value, 10);
+      const pMin = Math.floor(paceSec / 60);
+      const pSec = paceSec % 60;
+      document.getElementById('calc-pace-display').textContent = `Pace: ${pMin}:${String(pSec).padStart(2, '0')} /km`;
+
+      const totalSec = paceSec * calcDistance;
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = Math.floor(totalSec % 60);
+      document.getElementById('calc-total-time').textContent = `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // =========================================================
+    // 8. INIT
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const todayIso = '2026-12-19';
+      document.getElementById('w-date').value = todayIso;
+      document.getElementById('r-date').value = todayIso;
+      updateCountdowns();
+      renderDashboard();
+      renderWeightsTab();
+      renderRunsTab();
+      updatePaceCalc();
+    });
+  </script>
+
+GCDC_70d26b51-079f-4654-9b22-b362e0c9518f.2edb27a2-a87c-46f2-8f16-1e82f0d06872.84U9y0V2LkO1gf+Na8j5YMoW246A4aLQ9uuAOxJbb2A.4108982152
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal Gerar & 50K</title>
+<style>
+body { font-family: sans-serif; padding: 20px; background: #111; color: #fff; }
+.container { max-width: 600px; margin: 0 auto; }
+input[type="text"] { width: 100%; padding: 10px; margin: 10px 0; }
+button { padding: 10px 20px; background: #007bff; color: #fff; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Jurnal Gerar & 50K</h1>
+<label for="garmin-api">Cheie API Garmin:</label>
+<input type="text" id="garmin-api" placeholder="Introdu cheia API...">
+<button onclick="saveApiKey()">Salvează Cheia</button>
+</div>
+
+<script>
+function saveApiKey() {if(localStorage.getltem("garmin@_api_key"){
+fetch("https://apis.garmin.com/wellness-api/rest/userActivity");.then(response=>response.json()).then(data=>{console.log(data})
+const key = document.getElementById('garmin-api').value;
+localStorage.setItem('garmin_api_key', key);
+alert('Cheia API a fost salvată!');
+}saveApiKey();
+</script>
+</body>
+</html>
+
+</body>
+</html>
